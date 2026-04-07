@@ -1,0 +1,95 @@
+# Smart Supply Chain Optimization System
+
+This document outlines the implementation plan for the "Smart Supply Chain Optimization System with Real-Time Adaptive Routing and Plug-and-Play Integration".
+
+## User Review Required
+
+> [!WARNING]
+> **Tech Stack Transition:** The current workspace (`blast-starter-kit`) contains a Vanilla HTML/JS prototype. To fulfill your request, I will initialize a brand new **Next.js** project for the frontend and a **Python FastAPI** project for the backend inside this repository. This will overwrite the primary use of the vanilla files. Is this acceptable?
+
+> [!IMPORTANT]
+> **Map System:** You requested Mapbox or Google Maps. I'll default to **Mapbox** as it plays very nicely with React (via `react-map-gl`) and has excellent out-of-the-box dark themes. However, Mapbox requires an API key. Do you have one available, or would you prefer I use Leaflet (which doesn't require a key) but wrap it in React?
+
+> [!IMPORTANT]
+> **Database:** You requested MongoDB or PostgreSQL. I will default to **PostgreSQL** (mapped via SQLAlchemy or mock schemas) because of its robustness with relational logistics data. Does that work for you?
+
+## Proposed Architecture
+
+```mermaid
+graph TB
+    subgraph Frontend["🖥️ Control Tower Dashboard (Next.js & Tailwind CSS)"]
+        UI["React UI (Control Panels & Dashboards)"]
+        MAP["🗺️ Live Map (Mapbox)"]
+        WS_CLIENT["WebSocket Client (Real-time Adaptive Loop)"]
+    end
+
+    subgraph Backend["⚙️ Python FastAPI Backend"]
+        API["REST API Layer"]
+        WS["WebSocket Server"]
+        INGEST["Data Ingestion Service"]
+        ML["AI Prediction Engine (Delay & ETA)"]
+        RISK["Risk Scoring System"]
+        ROUTE["Dynamic Route Optimizer (Dijkstra)"]
+    end
+
+    subgraph Data["💾 Database Layer (PostgreSQL)"]
+        DB[(Logistics & Route DB)]
+        MODELS["ML Model Storage"]
+    end
+
+    Frontend <-->|"WebSocket (Live Tracking & Alerts)"| WS
+    Frontend -->|"REST calls"| API
+    API --> INGEST
+    API --> ML
+    API --> RISK
+    API --> ROUTE
+    INGEST --> ML
+    ML --> DB
+    RISK --> DB
+    ROUTE --> DB
+```
+
+## Proposed Changes
+
+### Frontend Component (`frontend/`)
+
+I will structure the Next.js frontend to meet the UI/UX Control Tower Dashboard requirements, featuring a modern dark-theme.
+
+- **Initialization:** Use `npx create-next-app@latest frontend`
+- **Libraries:** Install Tailwind CSS, `lucide-react` (icons), `recharts` (charts), `react-map-gl` (Mapbox integration), `framer-motion` (micro-animations).
+- **Layout:**
+  - **Left Panel:** Key metrics, active deliveries, delayed shipments, and simulation toggles (Rain, Traffic Spikes).
+  - **Center Panel:** The hero Mapbox map, displaying green/yellow/red routes and moving trucks.
+  - **Right Panel:** Risk alerts, selected truck details (ID, ETA, Risk Score, Switch Route button).
+
+### Backend Component (`backend/`)
+
+I will create a scalable FastAPI application.
+
+- **Initialization:** Create standard Python app layout.
+- **REST APIs (Integration Layer):**
+  - `POST /predict-delay` - Analyzes traffic/weather to output expected delay and probabilities.
+  - `POST /optimize-route` - Calculates fastest/safest path balancing risk.
+  - `GET /risk-score` - Calculates 0-100% risk across traffic and anomalies.
+- **AI Prediction Engine:** Sample `scikit-learn` mock implementations indicating how features (weather/traffic) correlate to delay.
+- **Last-Mile Intelligence:** An endpoint returning predicted customer availability windows.
+- **WebSockets:** Live data streaming of vehicle locations and risk updates.
+
+### Data & Schemas
+
+- Develop PostgreSQL schema representations for `Vehicles`, `Shipments`, `Routes`, and `Alerts`.
+
+## Open Questions
+
+1. May I clear out or ignore the existing `index.html`/Vanilla JS files to strictly prioritize the Next.js solution?
+2. If we do not have a Mapbox access token ready right now, should I proceed with Leaflet wrapped for React, which acts as a robust free alternative?
+
+## Verification Plan
+
+### Automated Tests
+- Initialize both Next.js and FastAPI services. Check for successful startups without errors.
+- Ensure the API docs at `http://localhost:8000/docs` correctly list the Integration Layer endpoints.
+
+### Manual Verification
+- Review the dark-theme UI on `http://localhost:3000`.
+- Verify the components accurately reflect the simulation panel, real-time metrics, live map routes, and alerts panel visually as requested.

@@ -1,0 +1,13 @@
+﻿{
+    "jsonrpc":  "2.0",
+    "result":  {
+                   "content":  [
+                                   {
+                                       "type":  "text",
+                                       "text":  "{\n  \"updatedTraffic\": 0.8999999999999999,\n  \"updatedRisk\": 0.65\n}"
+                                   }
+                               ],
+                   "isError":  false
+               },
+    "id":  5
+}

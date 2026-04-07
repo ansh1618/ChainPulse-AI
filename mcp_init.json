@@ -1,0 +1,16 @@
+﻿{
+    "jsonrpc":  "2.0",
+    "result":  {
+                   "protocolVersion":  "2024-11-05",
+                   "serverInfo":  {
+                                      "name":  "leapter-runtime-0b6cfb47-57c0-4414-a2eb-5f7b665bbc19",
+                                      "version":  "1.0.0"
+                                  },
+                   "capabilities":  {
+                                        "tools":  {
+
+                                                  }
+                                    }
+               },
+    "id":  1
+}

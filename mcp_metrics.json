@@ -1,0 +1,13 @@
+﻿{
+    "jsonrpc":  "2.0",
+    "result":  {
+                   "content":  [
+                                   {
+                                       "type":  "text",
+                                       "text":  "{\n  \"predictedDelay\": 63.785000000000004,\n  \"riskScorePercent\": 192.5,\n  \"isLowAvailability\": false\n}"
+                                   }
+                               ],
+                   "isError":  false
+               },
+    "id":  7
+}

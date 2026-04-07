@@ -1,0 +1,278 @@
+﻿{
+    "jsonrpc":  "2.0",
+    "result":  {
+                   "tools":  [
+                                 {
+                                     "name":  "optimize_supply_chain",
+                                     "description":  "The modern supply chain is a marvel of coordination, a ballet of trucks, planes, and ships moving goods across continents. Yet, even the most meticulously planned journeys are susceptible to the caprices of the real world: a sudden downpour, an unexpected traffic jam, a road closure. These disruptions, seemingly minor individually, can cascade, leading to costly delays, dissatisfied customers, and damaged reputations.\n\nOur challenge, then, is not merely to track these journeys, but to anticipate and preemptively mitigate their disruptions. We envision a \"Smart Supply Chain Optimization Platform\" that transforms passive tracking into active, intelligent management. This platform will not just react to problems; it will predict them, assess their severity, and dynamically adapt routes in real-time, ensuring efficiency and reliability in the face of constant change.",
+                                     "inputSchema":  {
+                                                         "type":  "object",
+                                                         "properties":  {
+                                                                            "distanceKm":  {
+                                                                                               "type":  "number",
+                                                                                               "description":  "Distance of route in kilometers."
+                                                                                           },
+                                                                            "trafficLevel":  {
+                                                                                                 "type":  "number",
+                                                                                                 "description":  "Normalized traffic level (0-1)."
+                                                                                             },
+                                                                            "weatherSeverity":  {
+                                                                                                    "type":  "number",
+                                                                                                    "description":  "Normalized weather severity (0-1)."
+                                                                                                },
+                                                                            "congestion":  {
+                                                                                               "type":  "number",
+                                                                                               "description":  "Road segment congestion level."
+                                                                                           },
+                                                                            "pastDelayAvg":  {
+                                                                                                 "type":  "number",
+                                                                                                 "description":  "Historical delay average."
+                                                                                             },
+                                                                            "bias":  {
+                                                                                         "type":  "number",
+                                                                                         "description":  "Model bias term."
+                                                                                     },
+                                                                            "w1":  {
+                                                                                       "type":  "number",
+                                                                                       "description":  "Weight for distance."
+                                                                                   },
+                                                                            "w2":  {
+                                                                                       "type":  "number",
+                                                                                       "description":  "Weight for traffic."
+                                                                                   },
+                                                                            "w3":  {
+                                                                                       "type":  "number",
+                                                                                       "description":  "Weight for weather."
+                                                                                   },
+                                                                            "w4":  {
+                                                                                       "type":  "number",
+                                                                                       "description":  "Weight for congestion."
+                                                                                   },
+                                                                            "w5":  {
+                                                                                       "type":  "number",
+                                                                                       "description":  "Weight for past delay."
+                                                                                   },
+                                                                            "pastDelay":  {
+                                                                                              "type":  "number",
+                                                                                              "description":  "Historical risk factor."
+                                                                                          },
+                                                                            "distanceFactor":  {
+                                                                                                   "type":  "number",
+                                                                                                   "description":  "Risk distance exposure."
+                                                                                               },
+                                                                            "pastFailures":  {
+                                                                                                 "type":  "number",
+                                                                                                 "description":  "Count of delivery failures."
+                                                                                             },
+                                                                            "isAfternoon":  {
+                                                                                                "type":  "boolean",
+                                                                                                "description":  "Flag indicating if it is the afternoon period."
+                                                                                            },
+                                                                            "currentTraffic":  {
+                                                                                                   "type":  "number",
+                                                                                                   "description":  "Current live traffic level."
+                                                                                               },
+                                                                            "currentRisk":  {
+                                                                                                "type":  "number",
+                                                                                                "description":  "Current live risk level."
+                                                                                            },
+                                                                            "travelTime":  {
+                                                                                               "type":  "number",
+                                                                                               "description":  "Estimated travel time for segment."
+                                                                                           },
+                                                                            "routeChanged":  {
+                                                                                                 "type":  "boolean",
+                                                                                                 "description":  "Flag indicating if route has been modified."
+                                                                                             }
+                                                                        },
+                                                         "required":  [
+                                                                          "distanceKm",
+                                                                          "trafficLevel",
+                                                                          "weatherSeverity",
+                                                                          "congestion",
+                                                                          "pastDelayAvg",
+                                                                          "bias",
+                                                                          "w1",
+                                                                          "w2",
+                                                                          "w3",
+                                                                          "w4",
+                                                                          "w5",
+                                                                          "pastDelay",
+                                                                          "distanceFactor",
+                                                                          "pastFailures",
+                                                                          "isAfternoon",
+                                                                          "currentTraffic",
+                                                                          "currentRisk",
+                                                                          "travelTime",
+                                                                          "routeChanged"
+                                                                      ],
+                                                         "additionalProperties":  false,
+                                                         "$schema":  "http://json-schema.org/draft-07/schema#"
+                                                     }
+                                 },
+                                 {
+                                     "name":  "generate_alerts",
+                                     "description":  "Determines if the current state warrants a HIGH, DELAY, or REROUTE alert.",
+                                     "inputSchema":  {
+                                                         "type":  "object",
+                                                         "properties":  {
+                                                                            "riskScore":  {
+                                                                                              "type":  "number",
+                                                                                              "description":  "The current risk score percentage."
+                                                                                          },
+                                                                            "predictedDelay":  {
+                                                                                                   "type":  "number",
+                                                                                                   "description":  "The predicted delay in minutes."
+                                                                                               },
+                                                                            "routeChanged":  {
+                                                                                                 "type":  "boolean",
+                                                                                                 "description":  "Flag indicating if the route has been modified."
+                                                                                             }
+                                                                        },
+                                                         "required":  [
+                                                                          "riskScore",
+                                                                          "predictedDelay",
+                                                                          "routeChanged"
+                                                                      ],
+                                                         "additionalProperties":  false,
+                                                         "$schema":  "http://json-schema.org/draft-07/schema#"
+                                                     }
+                                 },
+                                 {
+                                     "name":  "apply_crowd_intelligence",
+                                     "description":  "Adjusts traffic and risk levels based on real-time driver reports.",
+                                     "inputSchema":  {
+                                                         "type":  "object",
+                                                         "properties":  {
+                                                                            "currentTraffic":  {
+                                                                                                   "type":  "number",
+                                                                                                   "description":  "The baseline traffic level."
+                                                                                               },
+                                                                            "currentRisk":  {
+                                                                                                "type":  "number",
+                                                                                                "description":  "The baseline risk level."
+                                                                                            }
+                                                                        },
+                                                         "required":  [
+                                                                          "currentTraffic",
+                                                                          "currentRisk"
+                                                                      ],
+                                                         "additionalProperties":  false,
+                                                         "$schema":  "http://json-schema.org/draft-07/schema#"
+                                                     }
+                                 },
+                                 {
+                                     "name":  "calculate_edge_cost",
+                                     "description":  "Calculates the cost of a road segment for graph optimization.",
+                                     "inputSchema":  {
+                                                         "type":  "object",
+                                                         "properties":  {
+                                                                            "travelTime":  {
+                                                                                               "type":  "number",
+                                                                                               "description":  "Estimated travel time for the segment."
+                                                                                           },
+                                                                            "riskScore":  {
+                                                                                              "type":  "number",
+                                                                                              "description":  "The risk score for the segment."
+                                                                                          }
+                                                                        },
+                                                         "required":  [
+                                                                          "travelTime",
+                                                                          "riskScore"
+                                                                      ],
+                                                         "additionalProperties":  false,
+                                                         "$schema":  "http://json-schema.org/draft-07/schema#"
+                                                     }
+                                 },
+                                 {
+                                     "name":  "calculate_metrics",
+                                     "description":  "Computes predicted delay, risk scores, and availability status.",
+                                     "inputSchema":  {
+                                                         "type":  "object",
+                                                         "properties":  {
+                                                                            "distanceKm":  {
+                                                                                               "type":  "number",
+                                                                                               "description":  "Distance of route in kilometers."
+                                                                                           },
+                                                                            "trafficLevel":  {
+                                                                                                 "type":  "number",
+                                                                                                 "description":  "Normalized traffic level (0-1)."
+                                                                                             },
+                                                                            "weatherSeverity":  {
+                                                                                                    "type":  "number",
+                                                                                                    "description":  "Normalized weather severity (0-1)."
+                                                                                                },
+                                                                            "congestion":  {
+                                                                                               "type":  "number",
+                                                                                               "description":  "Road segment congestion level."
+                                                                                           },
+                                                                            "pastDelayAvg":  {
+                                                                                                 "type":  "number",
+                                                                                                 "description":  "Historical delay average in minutes."
+                                                                                             },
+                                                                            "bias":  {
+                                                                                         "type":  "number",
+                                                                                         "description":  "Model bias term for delay prediction."
+                                                                                     },
+                                                                            "w1":  {
+                                                                                       "type":  "number",
+                                                                                       "description":  "Weight factor for distance."
+                                                                                   },
+                                                                            "w2":  {
+                                                                                       "type":  "number",
+                                                                                       "description":  "Weight factor for traffic level."
+                                                                                   },
+                                                                            "w3":  {
+                                                                                       "type":  "number",
+                                                                                       "description":  "Weight factor for weather severity."
+                                                                                   },
+                                                                            "w4":  {
+                                                                                       "type":  "number",
+                                                                                       "description":  "Weight factor for congestion."
+                                                                                   },
+                                                                            "w5":  {
+                                                                                       "type":  "number",
+                                                                                       "description":  "Weight factor for past delay average."
+                                                                                   },
+                                                                            "pastDelay":  {
+                                                                                              "type":  "number",
+                                                                                              "description":  "Historical risk factor."
+                                                                                          },
+                                                                            "distanceFactor":  {
+                                                                                                   "type":  "number",
+                                                                                                   "description":  "Risk distance exposure factor."
+                                                                                               },
+                                                                            "pastFailures":  {
+                                                                                                 "type":  "number",
+                                                                                                 "description":  "Count of delivery failures."
+                                                                                             },
+                                                                            "isAfternoon":  {
+                                                                                                "type":  "boolean",
+                                                                                                "description":  "Boolean flag indicating if it is the afternoon period."
+                                                                                            }
+                                                                        },
+                                                         "required":  [
+                                                                          "distanceKm",
+                                                                          "trafficLevel",
+                                                                          "weatherSeverity",
+                                                                          "congestion",
+                                                                          "pastDelayAvg",
+                                                                          "bias",
+                                                                          "w1",
+                                                                          "w2",
+                                                                          "w3",
+                                                                          "w4",
+                                                                          "w5",
+                                                                          "pastDelay",
+                                                                          "distanceFactor",
+                                                                          "pastFailures",
+                                                                          "isAfternoon"
+                                                                      ],
+                                                         "additionalProperties":  false,
+                                                         "$schema":  "http://json-schema.org/draft-07/schema#"
+                                                     }
+                                 }
+                             ]
+               },
+    "id":  2
+}

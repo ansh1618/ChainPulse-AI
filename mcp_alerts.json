@@ -1,0 +1,13 @@
+﻿{
+    "jsonrpc":  "2.0",
+    "result":  {
+                   "content":  [
+                                   {
+                                       "type":  "text",
+                                       "text":  "{\n  \"activeAlerts\": [\n    \"HIGH ALERT\",\n    \"DELAY ALERT\",\n    \"REROUTE ALERT\"\n  ]\n}"
+                                   }
+                               ],
+                   "isError":  false
+               },
+    "id":  4
+}
